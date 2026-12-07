@@ -1,0 +1,108 @@
+  /*Kylie Purinton 11-16-2026*/
+
+  * { /*!*/
+    margin:0; 
+    padding:0; 
+    box-sizing:border-box;
+ }
+
+
+  body {
+    min-height: 100vh; /*!*/    /*  This will fill the browser's height.  Remove the justify-content and align-items css to see the full height. */
+    display: flex;    /* This will organize the information well with flex */
+    justify-content: center;  /* This will center the info L and R */
+    align-items: center;      /* This will center the info Top and Bottom */
+    background:   #525252;
+    font-family: Arial, sans-serif;
+    perspective: 1200px; /*!*/       /* https://www.w3schools.com/cssref/css3_pr_perspective.php   The lower the #, the more 3d effect.  It changes the child of body, not body itself. */
+   
+  }
+
+  /* This is the container of the card */
+  article.flip-card {
+    width: 90vw;             /* This controls the height*/
+    max-width: 800px;    /* This controls the width*/
+    aspect-ratio: 2 / 1;  /*!*/  /* This controls the height and width on a phone - landscape or portrait*/
+    border-radius: 15px;  
+    position: relative;       /* This controls the positon of the container in some browsers*/
+    transform-style: preserve-3d;  /*!*/   /* https://www.w3schools.com/cssref/trycss3_transform-style_inuse.htm  This just preserves the 3D effect */
+    transition: transform 5.0s ease-in-out;  /* https://www.w3schools.com/css/css3_transitions.asp   This determines how long and what kind of transition *//*!*/
+    pointer-events: auto; /*!*/ /* allow clicks and hovers on desktops and phones */
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent; /* remove link borders--dotted edges on an iOS device *//*!*/
+  }
+
+  /* When the card is flpped, flip back to the front*/
+  article.flip-card.flipped {
+    transform: rotateY(180deg) !important;   
+  }
+
+  .card-side {
+    display: flex; /* responsive sizing*/
+    justify-content: center; /* center the content  L and R*//*!*/
+    align-items: center;  /* center the content top and bottom *//*!*/
+    position: absolute;  /* needed for flip card sides to stack on top of each other */
+    inset: 0;  /* stick to the edges and fill the box works with backface visiblity */
+    padding: 20px 30px;
+    color: white;                    /* Add a font color */
+    Border-radius: 20px;                    /* Add a border radius */
+    backface-visibility: hidden;   /* Hide the back of the card (ex:hidden)  Demo:https://developer.mozilla.org/en-US/docs/Web/CSS/backface-visibility */
+    transform-style: preserve-3d;  /* https://www.w3schools.com/cssref/trycss3_transform-style_inuse.htm  This just preserves the 3D effect */
+    }
+
+  .front {
+    background-size: 100vh; /* Shows more of the image so you fill the space*/
+    background-image: url(wallpaper.webp); /* Add your front image here *//*!*/
+    /*Might need to add background position, background size here*/
+}
+  .back {
+    background-color: #333;
+    transform: rotateY(180deg); /* This keeps the image on the back of the card.  Remove it to see the difference.*/
+    padding-top: 10px;
+    background-image: url(abstract.webp); /* Add your back picture here */
+    background-position: center; /*Centers the picture in the box */
+    background-size: 100vh;  /*Fill the box with the picture */
+    }
+
+  .content {
+    transform: translateZ(70px) scale(0.85); /*https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function/translateZ   Moves things closer or farther away from you.   The scale forces the content to fill up less space on the card. Just remove scale to see the text fill the whole card.  */
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .content h2 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+    border-bottom: 20px; /* Add a border */
+    padding-bottom: 10px;
+    display: inline-block;
+  }
+
+  .content p{
+   /*Add a font size */
+   font-size: 2.5rem;
+  }
+
+  /* The email me button */
+  .back a {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 34px;
+    border: 20px;  /* Add a border */
+    border-radius: 20px;/* Add a border radius */
+    color: black;/* Add a font color */
+    background-color: transparent; /* Add a background color for your button -- use transparent if you want the button see through;*/
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+    transition: all 0.35s ease;
+  }
+
+  .back a:hover { 
+  /* Add a background color and text color*/
+  background-color: black;
+  color:white;
+   }
+#color{
+  color: black;
+}
