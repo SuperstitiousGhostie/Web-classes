@@ -16,66 +16,80 @@
 
 <style>
 /*for form page, place final.css here when finished*/
-form{
-    background-color: white;
+header, ul, label, input{
+    margin: 3%;
+}
+@media (max-width: 600px) {
+.grid {
+display: flex;
+}
+}
+p{
+    margin-left: 3%;
 }
 </style>
 <!--add img anywhere, 1 per page-->
-<!--1 ul on any page-->
-<!--add link to external link & file download-->
     <body>
         <section class="wrapper">
-        <nav>
+
+        <main>
+            <div class="formGrid">
+            <section class="full">
+
+        <header> 
+            <h1>Your MLP OC Character Sheet</h1>
+        </header>
+
+                <nav>
             <ul>
                 <li><a href="finalHome.html">Home</a></li>
                 <li><a href="finalInfo.html">Information</a></li>
+                <li><a href="moreInfo.html">My Little Pony</a></li>
             </ul>
         </nav>
-
-        <main>
-
-        <header> 
-            <h1></h1>
-        </header>
+        </section>
 
         <form>
-            <label for="formText">For the text box:</label>
+            <label for="formText">Character Name:</label>
             <input type="text" id="formText" name="textbox">
 
-            <p>Qu for radio</p>
+            <p>Your character has a knack for: </p>
             <input type="checkbox" id="formCheckbox" name="checkbox">
-            <label for="formCheckbox">chechbox1</label>
-
-            <input type="checkbox" id="formCheckbox" name="checkbox">
-            <label for="formCheckbox">chechbox2</label>
+            <label for="formCheckbox">Boxing</label>
 
             <input type="checkbox" id="formCheckbox" name="checkbox">
-            <label for="formCheckbox">checkbox3</label>
+            <label for="formCheckbox">Cake-Decorationg</label>
 
-            <p>Qu for radio</p>
+            <input type="checkbox" id="formCheckbox" name="checkbox">
+            <label for="formCheckbox">Tying Knots</label>
 
-            <input type="radio" id="formRadio" name="radiocheck">
-            <label for="formRadio">Radio1</label>
-
-            <input type="radio" id="formRadio" name="radiocheck">
-            <label for="formRadio">Radio2</label>
+            <p>Your Characters' color scheme:</p>
 
             <input type="radio" id="formRadio" name="radiocheck">
-            <label for="formRadio">Radio3</label>
+            <label for="formRadio">Complimentary colors</label>
 
-            <label for="">For the :</label>
+            <input type="radio" id="formRadio" name="radiocheck">
+            <label for="formRadio">Rainbow</label>
+
+            <input type="radio" id="formRadio" name="radiocheck">
+            <label for="formRadio">Secondary colors</label>
+            <br>
+            <label for="date">Your character was created on: </label>
             <input type="date" id="formDate" name="">
-
-            <textarea></textarea>
+            <br>
+            <label for="textArea" name="fortextArea">Tell us a little about your character.</label>
+            <textarea id="textArea"></textarea>
+            <br>
             <input type="submit" id="formSubmit" name="submit">
             <input type="reset" id="formSubmit" name="reset">
         </form>
         </main>
-
+        <a href="pony.png" download><img src="pony.png" alt="A beautiful picture of my earth pony oc">Click here to download a copy of my OC pony, Unicorn Sparklebutt.</a>
     <footer>
         <h6><a href="mailto:purintonkylie@gmail.com">Contact Me</a></h6>
         <p>Kylie P. &copy; 2026</p>
     </footer>
         </section>
+        </div>
     </body>
 </html>
