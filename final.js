@@ -1,32 +1,53 @@
 //Kylie Purinton 11/30/26
 "use strict"
-
+//OBJECT FOR ANIMALS
 const animals = [
   {
-    src: "",
-    alt: "",
+    src: "https://superstitiousghostie.github.io/Web-classes/opie.jpeg",
+    alt: "Opie is my cat and I love him, but do not live with him.",
     aName: "Opie cat"
   },
   {
-    src: "",
-    alt: "",
+    src: "https://superstitiousghostie.github.io/Web-classes/tiger.jpeg",
+    alt: "A barn cat in Missouri.",
+    aName: "Tiger"
+  },
+  {
+    src: "https://superstitiousghostie.github.io/Web-classes/sage.jpeg",
+    alt: "My dad and step-mom's dog, she speaks german.",
+    aName: "Sage"
+  },
+  {
+    src: "https://superstitiousghostie.github.io/Web-classes/prince.jpeg",
+    alt: "He is fat and shedding, he is full corgi and lives with my grandma.",
     aName: "Prince Waffles"
   },
   {
-    src: "",
+    src: "https://superstitiousghostie.github.io/Web-classes/corgi.jpeg",
     alt: "A corgi in France that was at the Corgi Cafe I visited. He was the only one their and he fought with another dog so they put him in the back.",
     aName: "A Corgi"
   },
   {
-    src: "",
+    src: "https://superstitiousghostie.github.io/Web-classes/red.jpeg",
     alt: "This was my pet chicken she used to sit on my shoulder.",
     aName: "Red"
   },
-    {
-    src: "",
-    alt: "I could also pick her up",
+  {
+    src: "https://superstitiousghostie.github.io/Web-classes/red2.jpeg",
+    alt: "I could also pick her up.",
     aName: "Red"
   },
+  {
+    src: "https://superstitiousghostie.github.io/Web-classes/pecan.jpeg",
+    alt: "The baby chicken I got after Red died. She doesn't sit on shoulders but she eats my freckles.",
+    aName: "Pecan"
+  },
+  {
+    src: "https://superstitiousghostie.github.io/Web-classes/pigeon.jpeg",
+    alt: "A random pigeon that I took a picture of, for some reason.",
+    aName: "A pigeon"
+  }
+  //https://superstitiousghostie.github.io/Web-classes/.jpeg
 ];
 
 // COUNTER
@@ -40,6 +61,7 @@ const aName = document.querySelector("#aName");
 
 const nextButton = document.querySelector("#next");
 const prevButton = document.querySelector("#prev");
+const resetButton = document.querySelector("#reset");
 
 //FUNCTION1 (CHANGE IMG)
 function showanimal(index) {
@@ -57,8 +79,8 @@ function showanimal(index) {
 }
 
 showanimal(currentIndex);
-
-function handleNextClick() {
+//CLICKS TO next ANIMAL
+function nextClick() {
   currentIndex++; 
 
 
@@ -70,7 +92,17 @@ function handleNextClick() {
   showanimal(currentIndex); 
 }
 
-function handlePrevClick() {
+//RESETS TO FIRST
+function resetClick(){
+if (animals.length != 0){
+  currentIndex = 0;
+}
+showanimal(currentIndex);
+}
+
+
+//BACK AN ANIMAL
+function prevClick() {
   currentIndex--; 
 
   if (currentIndex < 0) {
@@ -81,16 +113,6 @@ function handlePrevClick() {
 }
 
 // EVENT LISTENERS
-nextButton.addEventListener("click", handleNextClick);
-prevButton.addEventListener("click", handlePrevClick);
-
-
-//xExternal JS file
-//x8 comments
-//x3 let/const variables
-//x1 function
-//x2 eventlisteners
-//x1 if/else or switch
-//all the types of comparisons
-//x.math or toFixed
-//change text
+nextButton.addEventListener("click", nextClick);
+prevButton.addEventListener("click", prevClick);
+resetButton.addEventListener("click", resetClick);
