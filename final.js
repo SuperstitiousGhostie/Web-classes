@@ -1,64 +1,96 @@
 //Kylie Purinton 11/30/26
 "use strict"
 
-let answer = prompt("Enter something that would make me feel better about failing this finale.");
+const animals = [
+  {
+    src: "",
+    alt: "",
+    aName: "Opie cat"
+  },
+  {
+    src: "",
+    alt: "",
+    aName: "Prince Waffles"
+  },
+  {
+    src: "",
+    alt: "A corgi in France that was at the Corgi Cafe I visited. He was the only one their and he fought with another dog so they put him in the back.",
+    aName: "A Corgi"
+  },
+  {
+    src: "",
+    alt: "This was my pet chicken she used to sit on my shoulder.",
+    aName: "Red"
+  },
+    {
+    src: "",
+    alt: "I could also pick her up",
+    aName: "Red"
+  },
+];
 
-//gets a random number for a response
-let randomNum = Math.floor(Math.random() * 3) + 1;
-switch(randomNum){
-  case 1:
-    alert("That was thoughtful.");
-    break;
-  case 2:
-    alert("Thank you.");
-    break;
-  case 3:
-    alert("That was very supportive.");
-    break;
-  default:
-    alert("...ok");
-    break;
-}
-    
-//poem writing section
-alert("ANYWAYS");
-alert("lets write a poem");
-//accepts information to fill out the poem
-let verb1 = prompt("give me a verb.")?.toLowerCase();
-if (!verb1 || verb1.trim() === "" || verb1 == null){
-    alert("Please enter a adjective1.");
-}
-let adjective1 = prompt("give me an adjective.")?.toLowerCase();
-if (!adjective1 || adjective1.trim() === "" || verb1 == null){
-    alert("Please enter a valid value.");
-}
-let emotion = prompt("give me an emotion.")?.toLowerCase();
-if (!emotion || emotion.trim() === "" || verb1 == null){
-    alert("Please enter a valid value.");
-}
-let adjective2 = prompt("give me an adjective.")?.toLowerCase();
-if (!adjective2 || adjective2.trim() === "" || verb1 == null){
-    alert("Please enter a valid value.");
-}
-let verb2 = prompt("give me a verb.")?.toLowerCase();
-if (!verb2 || verb2.trim() === "" || verb1 == null){
-    alert("Please enter a valid value.");
-}
-let animal = prompt("give me an animal.")?.toLowerCase();
-if (!animal || animal.trim() === "" || verb1 == null){
-    alert("Please enter a valid value.");
-}
-//reads the poem
-alert(verb1 + "ing on the " + adjective1 + " treetops. " + emotion + " on this " + adjective2 + " day, because it's fun to " + verb2 + " with my pet " + animal);
+// COUNTER
+let currentIndex = 0;
 
-document.getElementById("word").addEventListener("click", doSomething);
-document.getElementById("button").addEventListener("mouseover", doSomething);
+// SELECT ELEMENTS
+const img = document.querySelector("#img");
+const fact = document.querySelector("#fact");
+const heading = document.querySelector("#header");
+const aName = document.querySelector("#aName");
 
-function doSomething(){
-  alert("Welcome!");
-  let newWord;
-  newWord = prompt("Enter a new word to display.")?.toLowerCase.trim;
-  let word;
-  word = document.getElementById(word);
-  word = newWord;
+const nextButton = document.querySelector("#next");
+const prevButton = document.querySelector("#prev");
+
+//FUNCTION1 (CHANGE IMG)
+function showanimal(index) {
+  const animal = animals[index]; 
+
+  img.src = animal.src; 
+
+  img.alt = animal.alt; 
+
+  aName.textContent = animal.aName;
+
+  fact.textContent = animal.alt; 
+
+  heading.textContent = "Animal " +  (index + 1) + " of " + animals.length;
 }
+
+showanimal(currentIndex);
+
+function handleNextClick() {
+  currentIndex++; 
+
+
+  if (currentIndex >= animals.length) {
+    currentIndex = 0; 
+   
+  }
+
+  showanimal(currentIndex); 
+}
+
+function handlePrevClick() {
+  currentIndex--; 
+
+  if (currentIndex < 0) {
+    currentIndex = animals.length - 1; 
+  }
+
+  showanimal(currentIndex); 
+}
+
+// EVENT LISTENERS
+nextButton.addEventListener("click", handleNextClick);
+prevButton.addEventListener("click", handlePrevClick);
+
+
+//xExternal JS file
+//x8 comments
+//x3 let/const variables
+//x1 function
+//x2 eventlisteners
+//x1 if/else or switch
+//all the types of comparisons
+//x.math or toFixed
+//change text
